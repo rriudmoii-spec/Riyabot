@@ -41,7 +41,7 @@ module.exports.run = async function({ api, event }) {
  let shaon2 = res.data.shaon;
  let callback = function () {
  api.sendMessage({
- body: `𝐒𝐏𝐀𝐘𝐒𝐇𝐄𝐀𝐋 𝗩𝗶𝗱𝗲𝗼 𝐌𝐈𝐗 
+ body: `Hřiȡẫoy Ħẫššẫň Hřiȡẫoy Ħẫššẫň 
 ${shaon2} 𝚃𝙾𝚃𝙰𝙻 𝚅𝙸𝙳𝙴𝙾:${count}...🎬\n\n｢rX Chat bot｣`,
  attachment: fs.createReadStream(__dirname + `/cache/Shaoon.mp4`)
  }, event.threadID, () => fs.unlinkSync(__dirname + `/cache/Shaoon.mp4`), event.messageID);
