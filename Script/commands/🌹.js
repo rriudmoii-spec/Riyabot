@@ -5,7 +5,7 @@ const axios = require("axios");
 const CREDIT = "Hřiȡẫoy Ħẫššẫň Hřiȡẫoy Ħẫššẫň";
 
 module.exports.config = {
-  name: "🐥",
+  name: "🌹",
   version: "1.3.0",
   hasPermssion: 0,
   credits: CREDIT,
