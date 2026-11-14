@@ -4,7 +4,7 @@ const fs = require("fs-extra");
 const path = require("path");
 
 module.exports.config = {
-  name: "🫦💯1",
+  name: "🫦💯",
   version: "1.1.0",
   permission: 0,
   credits: "𝐒𝐈𝐘𝐀𝐌",
