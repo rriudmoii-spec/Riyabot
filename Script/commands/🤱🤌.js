@@ -4,14 +4,14 @@ const fs = require("fs-extra");
 const path = require("path");
 
 module.exports.config = {
-  name: "🫦💯",
+  name: "🤱🤌",
   version: "1.1.0",
   permission: 0,
   credits: "𝐒𝐈𝐘𝐀𝐌",
   prefix: true,
   description: "Get random 18+ hot video",
   category: "media",
-  usages: ".hot",
+  usages: ".dudhu",
   cooldowns: 5
 };
 
