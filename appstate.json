@@ -1,76 +1,119 @@
-
-const fs = require("fs");
-const path = require("path");
-
-module.exports.config = {
-  name: "autocookie",
-  version: "1.0.0",
-  credits: "HRIDOY HASAN SHANTO",
-  description: "Convert Cookie String to Appstate",
-  commandCategory: "owner",
-  usages: ".autocookie",
-  cooldowns: 5
-};
-
-module.exports.run = async function ({ api, event, args }) {
-  try {
-    if (!args || !args.length) {
-      return api.sendMessage(
-        "⚠️ নিজের অনুমোদিত Cookie String দিন।",
-        event.threadID,
-        event.messageID
-      );
+[
+    {
+        "key": "dbln",
+        "value": "%7B%2261596347840585%22%3A%22wK0ymDaG%22%2C%2261596022967785%22%3A%22uzWHkjIj%22%7D",
+        "domain": "facebook.com",
+        "path": "/login/device-based/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.074Z",
+        "lastAccessed": "2026-11-15T12:46:12.074Z"
+    },
+    {
+        "key": "sb",
+        "value": "LfPmav2xth8HjLsLulGqT9oD",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "ps_l",
+        "value": "1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "ps_n",
+        "value": "1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "vpd",
+        "value": "v1%3B689x384x1.875",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "locale",
+        "value": "en_GB",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "datr",
+        "value": "SRP4aqebMFdLW1TiBEiSl0K7",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "pas",
+        "value": "61596347840585%3A8EJiC9YAmH%2C61596022967785%3AkQgaoiaHxX%2C61595273845988%3Ag5FuIEOhrK",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "c_user",
+        "value": "61595273845988",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "xs",
+        "value": "32%3A0NcsD9UtkiLb3A%3A2%3A1794745785%3A-1%3A-1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "fr",
+        "value": "1QTPB1RFcGoUkFm6G.AWfzhcYNnbSl32ybpzyHfBfJUNiGqn1OjnDtZmWOVkoGtsLOH2o.Bq5vM_..AAA.0.0.Bq-alQ.AWd6qClE0t-HUuIzuPe74qLJk9o",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "wl_cbv",
+        "value": "v2%3Bclient_version%3A3357%3Btimestamp%3A1794746704",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
+    },
+    {
+        "key": "fbl_st",
+        "value": "100434528%3BT%3A29912445",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-15T12:46:12.075Z",
+        "lastAccessed": "2026-11-15T12:46:12.075Z"
     }
-
-    const cookieString = args.join(" ");
-
-    const cookies = cookieString.split(";")
-      .map(item => item.trim())
-      .filter(Boolean)
-      .map(item => {
-        const index = item.indexOf("=");
-        if (index < 1) return null;
-
-        return {
-          key: item.slice(0, index).trim(),
-          value: item.slice(index + 1).trim(),
-          domain: ".facebook.com",
-          path: "/",
-          hostOnly: false,
-          creation: new Date().toISOString(),
-          lastAccessed: new Date().toISOString()
-        };
-      })
-      .filter(Boolean);
-
-    if (!cookies.length) {
-      throw new Error("Invalid Cookie String");
-    }
-
-    const filePath = path.join(__dirname, "appstate.json");
-
-    fs.writeFileSync(
-      filePath,
-      JSON.stringify(cookies, null, 2),
-      "utf8"
-    );
-
-    return api.sendMessage(
-      `╭━━━〔 💠 RIYA BOT 💠 〕━━━╮
-✅ COOKIE CONVERT SUCCESS
-📁 File: appstate.json
-🔢 Cookies: ${cookies.length}
-👑 OWNER: HRIDOY HASAN SHANTO
-╰━━━━━━━━━━━━━━━━━━╯`,
-      event.threadID,
-      event.messageID
-    );
-
-  } catch (error) {
-    return api.sendMessage(
-      "❌ Cookie Convert Failed: " + error.message,
-      event.threadID,
-      event.messageID
-    );
-  }
-};
+]
