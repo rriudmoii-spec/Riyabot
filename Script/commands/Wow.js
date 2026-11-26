@@ -1,16 +1,15 @@
-Install wow.js 
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
 
 module.exports.config = {
-  name: "😲",
+  name: "💃",
   version: "1.0.0",
   hasPermssion: 0,
   credits: "HRIDOY HASAN SHANTO",
   description: "Random Wow Video",
   commandCategory: "Fun",
-  usages: "wow",
+  usages: "💃",
   cooldowns: 5
 };
 
