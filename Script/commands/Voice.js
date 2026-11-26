@@ -1,19 +1,16 @@
+
 /**
  * ╔══════════════════════════════════════════════╗
  * ║          🎙️ HRIDOY TEXT VOICE BOT            ║
  * ║          💠 HRIDOY HASAN SHANTO 💠           ║
- * ║             MIRAI + GOATBOT                  ║
- * ║             ON / OFF SYSTEM                  ║
+ * ║             MIRAI LEGACY V7                  ║
+ * ║             AUTO VOICE SYSTEM                ║
  * ╚══════════════════════════════════════════════╝
  */
 
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
-
-// ================================================
-// 🎙️ TEXT / EMOJI VOICE MAP
-// ================================================
 
 const textAudioMap = {
   "🤖": ["https://files.catbox.moe/l0jhdq.mp3"],
@@ -41,7 +38,7 @@ const textAudioMap = {
   "cuda khabi": ["https://files.catbox.moe/yuonxq.mp3"],
   "🤨": ["https://files.catbox.moe/995anc.mp3"],
   "dirim": ["https://files.catbox.moe/1rk48q.mp4"],
-  "riya gali de": ["https://files.catbox.moe/0ykb7f.mp3"],
+  "bot galide": ["https://files.catbox.moe/0ykb7f.mp3"],
 
   "☺️": ["https://files.catbox.moe/p2mi4u.mp3"],
   "😊": ["https://files.catbox.moe/p2mi4u.mp3"],
@@ -78,116 +75,95 @@ const textAudioMap = {
 };
 
 // ================================================
-// ⚙️ CONFIG
+// CONFIG
 // ================================================
 
 module.exports.config = {
   name: "text_voice",
-  version: "6.0.0",
+  version: "7.0.0",
   hasPermssion: 0,
-  role: 0,
-  credits: "💠 HRIDOY HASAN SHANTO 💠",
-  author: "HRIDOY HASAN SHANTO",
-  description: "Text Emoji Auto Voice ON/OFF System",
-  shortDescription: "Text Voice ON/OFF",
+  credits: "HRIDOY HASAN SHANTO",
+  description: "Text Emoji Auto Voice System",
   commandCategory: "noprefix",
-  category: "noprefix",
-  usages: "voice on / voice off / voice status",
-  cooldowns: 2,
-  countDown: 2
+  usages: ".voice on/off/status",
+  cooldowns: 2
 };
 
 // ================================================
-// 💾 ON / OFF SAVE SYSTEM
+// STATUS SYSTEM
 // ================================================
 
-const statusFile = path.join(
-  __dirname,
-  "text_voice_status.json"
-);
+const statusFile = path.join(__dirname, "text_voice_status.json");
+const cacheDir = path.join(__dirname, "cache", "text_voice");
 
 let voiceEnabled = true;
 
 try {
   if (fs.existsSync(statusFile)) {
-    const data = fs.readJsonSync(statusFile);
-    voiceEnabled = data.enabled !== false;
+    const saved = fs.readJsonSync(statusFile);
+    voiceEnabled = saved.enabled !== false;
   }
-} catch (error) {
-  console.log("[VOICE STATUS]", error.message);
+} catch (e) {
+  console.log("[TEXT VOICE STATUS]", e.message);
 }
 
 function saveStatus() {
   try {
-    fs.writeJsonSync(
-      statusFile,
-      { enabled: voiceEnabled },
-      { spaces: 2 }
-    );
-  } catch (error) {
-    console.error("[VOICE SAVE ERROR]", error.message);
+    fs.writeJsonSync(statusFile, {
+      enabled: voiceEnabled
+    }, { spaces: 2 });
+  } catch (e) {
+    console.log("[STATUS SAVE ERROR]", e.message);
   }
 }
 
 // ================================================
-// 👑 ADMIN CHECK
+// ADMIN CHECK
 // ================================================
 
 function isAdmin(senderID) {
-  const admins =
+  let admins =
     global.config?.ADMINBOT ||
     global.GoatBot?.config?.ADMINBOT ||
     [];
+
+  if (!Array.isArray(admins)) {
+    admins = [admins];
+  }
 
   return admins.map(String).includes(String(senderID));
 }
 
 // ================================================
-// 🛡️ DUPLICATE PROTECTION
+// DUPLICATE PROTECTION
 // ================================================
 
-const processedMessages = new Set();
+const processed = new Set();
 
-function alreadyProcessed(id) {
-  if (!id) return false;
+function checkDuplicate(messageID) {
+  if (!messageID) return false;
 
-  if (processedMessages.has(id)) return true;
+  if (processed.has(messageID)) return true;
 
-  processedMessages.add(id);
+  processed.add(messageID);
 
   setTimeout(() => {
-    processedMessages.delete(id);
+    processed.delete(messageID);
   }, 30000);
 
   return false;
 }
 
 // ================================================
-// 🎲 RANDOM VOICE
-// ================================================
-
-function getRandomVoice(key) {
-  const list = textAudioMap[key];
-
-  if (!Array.isArray(list) || !list.length) {
-    return null;
-  }
-
-  return list[Math.floor(Math.random() * list.length)];
-}
-
-// ================================================
-// 📋 VOICE LIST
+// VOICE LIST
 // ================================================
 
 const voiceList = `
-╔═══『 🎙️ TEXT VOICE 』═══╗
-       🩸 AUTO VOICE LIST
-╚════════════════════════╝
+╔══════════════════════════╗
+       🎙️ TEXT VOICE LIST
+╚══════════════════════════╝
 
-🎙️ TEXT TRIGGERS
-
-🤖 🥱 🤏
+🤖 🥱 🤏 🤦‍♂️ 🫠
 ভয়েস
 এহ
 ডিলেট
@@ -195,61 +171,66 @@ mata beta
 সর বাল
 কেউ নাই
 
-🌙 good night
-🌙 গুড নাইট
-🌅 good morning
-🌅 গুড মর্নিং
-
-❤️ i love you
-❤️ love you
+🌙 GOOD NIGHT
+🌅 GOOD MORNING
+❤️ I LOVE YOU
+❤️ LOVE YOU
 
 📢 @everyone
 😈 ভুদা
-👋 by
-👋 বাই
-👋 বায়
+👋 BY / বাই / বায়
+🫵 cuda khabi
+🤨 dirim
+🔊 bot galide
 
-🫵😡 🤨
-🎙️ dirim
-🔊 চুদি
-
-━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━
 
 😄 EMOJI VOICE
 
-☺️ 😊 🌚 🌝
-🐸 👀 🖕 😁
-🤣 😆 😑 😅
-😍 😒 💋 😘
-😡 🤬 😩 😭
-🙂 🙏 😂 🤭
-🥰 🥱 🥵 🥺
-🥹 🫶 🫣 🍼
-👍
+☺️ 😊 🌚 🌝 🐸
+👀 🖕 😁 🤣 😆
+😑 😅 😍 😒 💋
+😘 😡 🤬 😩 😭
+🙂 🙏 😂 🤭 🥰
+🥵 🥺 🥹 🫶 🫣
+🍼 👍
 
-━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━
 
-🎛️ CONTROL COMMAND
+🎛️ CONTROL
 
 .voice on
 .voice off
 .voice status
+.voice list
 
-💠 BOT: TEXT VOICE V6
-👑 ADMIN: HRIDOY HASAN SHANTO
-
-━━━━━━━━━━━━━━━━━━━━━━
+💠 HRIDOY TEXT VOICE V7
+👑 HRIDOY HASAN SHANTO
 `;
 
 // ================================================
-// 🎛️ CONTROL HANDLER
+// SEND MESSAGE HELPER
+// ================================================
+
+function sendText(api, message, threadID, messageID) {
+  return new Promise((resolve, reject) => {
+    api.sendMessage(message, threadID, error => {
+      if (error) return reject(error);
+      resolve();
+    }, messageID);
+  });
+}
+
+// ================================================
+// CONTROL SYSTEM
 // ================================================
 
 async function controlVoice(api, event, action) {
   const { threadID, messageID, senderID } = event;
 
   if (!isAdmin(senderID)) {
-    return api.sendMessage(
+    return sendText(
+      api,
       "⛔ শুধু Bot Admin Voice ON/OFF করতে পারবে!",
       threadID,
       messageID
@@ -260,13 +241,14 @@ async function controlVoice(api, event, action) {
     voiceEnabled = true;
     saveStatus();
 
-    return api.sendMessage(
-      "╔════════════════════╗\n" +
-      "      🎙️ VOICE ON\n" +
-      "╠════════════════════╣\n" +
-      "✅ Auto Voice চালু হয়েছে!\n" +
-      "💠 HRIDOY HASAN SHANTO\n" +
-      "╚════════════════════╝",
+    return sendText(
+      api,
+      `╔════════════════════╗
+       🎙️ VOICE ON
+╠════════════════════╣
+✅ Auto Voice চালু হয়েছে!
+💠 HRIDOY HASAN SHANTO
+╚════════════════════╝`,
       threadID,
       messageID
     );
@@ -276,22 +258,25 @@ async function controlVoice(api, event, action) {
     voiceEnabled = false;
     saveStatus();
 
-    return api.sendMessage(
-      "╔════════════════════╗\n" +
-      "      🔇 VOICE OFF\n" +
-      "╠════════════════════╣\n" +
-      "❌ Auto Voice বন্ধ হয়েছে!\n" +
-      "💠 HRIDOY HASAN SHANTO\n" +
-      "╚════════════════════╝",
+    return sendText(
+      api,
+      `╔════════════════════╗
+       🔇 VOICE OFF
+╠════════════════════╣
+❌ Auto Voice বন্ধ হয়েছে!
+💠 HRIDOY HASAN SHANTO
+╚════════════════════╝`,
       threadID,
       messageID
     );
   }
 
   if (action === "status") {
-    return api.sendMessage(
-      "🎙️ TEXT VOICE STATUS\n\n" +
-      (voiceEnabled ? "🟢 SYSTEM: ON" : "🔴 SYSTEM: OFF"),
+    return sendText(
+      api,
+      `🎙️ TEXT VOICE STATUS
+
+${voiceEnabled ? "🟢 SYSTEM: ON" : "🔴 SYSTEM: OFF"}`,
       threadID,
       messageID
     );
@@ -299,7 +284,55 @@ async function controlVoice(api, event, action) {
 }
 
 // ================================================
-// 🎙️ CORE HANDLER
+// AUDIO DOWNLOAD
+// ================================================
+
+async function downloadAudio(url, filePath) {
+  const response = await axios.get(url, {
+    responseType: "arraybuffer",
+    timeout: 30000,
+    maxRedirects: 5,
+    headers: {
+      "User-Agent": "Mozilla/5.0"
+    },
+    maxContentLength: 20 * 1024 * 1024
+  });
+
+  if (!response.data || response.data.length === 0) {
+    throw new Error("Audio file is empty");
+  }
+
+  await fs.outputFile(filePath, Buffer.from(response.data));
+
+  return filePath;
+}
+
+// ================================================
+// SEND AUDIO
+// ================================================
+
+function sendAudio(api, filePath, threadID, messageID) {
+  return new Promise((resolve, reject) => {
+    const stream = fs.createReadStream(filePath);
+
+    stream.on("error", reject);
+
+    api.sendMessage(
+      {
+        attachment: stream
+      },
+      threadID,
+      error => {
+        if (error) return reject(error);
+        resolve();
+      },
+      messageID
+    );
+  });
+}
+
+// ================================================
+// MAIN HANDLER
 // ================================================
 
 async function processVoice(api, event) {
@@ -312,30 +345,28 @@ async function processVoice(api, event) {
     const messageID = event.messageID;
     const body = event.body;
 
-    if (!threadID || !body) return;
+    if (!threadID || typeof body !== "string") return;
 
-    const key = String(body).trim().toLowerCase();
+    const key = body.trim().toLowerCase();
 
-    // CONTROL COMMANDS
+    if (!key) return;
+
+    // CONTROL COMMAND
     const controlMatch = key.match(
-      /^(?:\.|\/)?voice\s+(on|off|status)$/i
+      /^(?:\.|\/)?voice\s+(on|off|status|list)$/i
     );
 
     if (controlMatch) {
-      return controlVoice(
-        api,
-        event,
-        controlMatch[1].toLowerCase()
-      );
+      const action = controlMatch[1].toLowerCase();
+
+      if (action === "list") {
+        return sendText(api, voiceList, threadID, messageID);
+      }
+
+      return controlVoice(api, event, action);
     }
 
-    // DUPLICATE CHECK
-    if (alreadyProcessed(messageID)) return;
-
-    // OFF SYSTEM
-    if (!voiceEnabled) return;
-
-    // VOICE LIST
+    // VOICE LIST WITHOUT PREFIX
     const listTriggers = [
       "voice list",
       "voicelist",
@@ -349,68 +380,50 @@ async function processVoice(api, event) {
     ];
 
     if (listTriggers.includes(key)) {
-      return api.sendMessage(
-        voiceList,
-        threadID,
-        messageID
-      );
+      return sendText(api, voiceList, threadID, messageID);
     }
 
-    // SELECT VOICE
-    const audioUrl = getRandomVoice(key);
-    if (!audioUrl) return;
+    // OFF CHECK
+    if (!voiceEnabled) return;
 
-    // CACHE
-    const cacheDir = path.join(__dirname, "cache");
-    await fs.ensureDir(cacheDir);
+    // DUPLICATE CHECK
+    if (checkDuplicate(messageID)) return;
 
-    const safeMessageID = String(
-      messageID || Date.now()
-    ).replace(/[^a-zA-Z0-9_-]/g, "");
+    // FIND AUDIO
+    const audioList = textAudioMap[key];
 
+    if (!audioList || !audioList.length) return;
+
+    const audioUrl =
+      audioList[Math.floor(Math.random() * audioList.length)];
+
+    // FILE EXTENSION
     const extension = /\.mp4(?:\?|$)/i.test(audioUrl)
       ? "mp4"
       : "mp3";
 
+    await fs.ensureDir(cacheDir);
+
+    const safeID = String(messageID || Date.now())
+      .replace(/[^a-zA-Z0-9_-]/g, "");
+
     filePath = path.join(
       cacheDir,
-      `text_voice_${safeMessageID}.${extension}`
+      `voice_${safeID}_${Date.now()}.${extension}`
     );
 
     // DOWNLOAD
-    const response = await axios({
-      method: "GET",
-      url: audioUrl,
-      responseType: "stream",
-      timeout: 30000,
-      maxRedirects: 5
-    });
+    await downloadAudio(audioUrl, filePath);
 
-    const writer = fs.createWriteStream(filePath);
+    // SEND
+    await sendAudio(api, filePath, threadID, messageID);
 
-    response.data.pipe(writer);
-
-    await new Promise((resolve, reject) => {
-      writer.on("finish", resolve);
-      writer.on("error", reject);
-      response.data.on("error", reject);
-    });
-
-    // SEND VOICE
-    await new Promise((resolve, reject) => {
-      api.sendMessage(
-        {
-          attachment: fs.createReadStream(filePath)
-        },
-        threadID,
-        error => error ? reject(error) : resolve(),
-        messageID
-      );
-    });
+    console.log("[TEXT VOICE] Sent:", key);
 
   } catch (error) {
     console.error(
       "[TEXT VOICE ERROR]",
+      error.response?.status || "",
       error.message
     );
 
@@ -418,13 +431,37 @@ async function processVoice(api, event) {
     if (filePath) {
       setTimeout(() => {
         fs.unlink(filePath).catch(() => {});
-      }, 5000);
+      }, 15000);
     }
   }
 }
 
 // ================================================
-// 🐐 GOATBOT SUPPORT
+// MIRAI LEGACY EVENT HANDLER
+// ================================================
+
+module.exports.handleEvent = async function ({ api, event }) {
+  return processVoice(api, event);
+};
+
+// ================================================
+// COMMAND HANDLER
+// ================================================
+
+module.exports.run = async function ({ api, event, args }) {
+  const action = Array.isArray(args)
+    ? args.join(" ").trim().toLowerCase()
+    : String(args || "").trim().toLowerCase();
+
+  if (!event) return;
+
+  event.body = `voice ${action}`;
+
+  return processVoice(api, event);
+};
+
+// ================================================
+// OPTIONAL GOATBOT SUPPORT
 // ================================================
 
 module.exports.onStart = async function ({ api, event }) {
@@ -435,42 +472,8 @@ module.exports.onChat = async function ({ api, event }) {
   return processVoice(api, event);
 };
 
-// ================================================
-// 🐐 LEGACY SUPPORT
-// ================================================
-
-module.exports.handleEvent = async function ({ api, event }) {
-  return processVoice(api, event);
-};
-
-// ================================================
-// 🤖 MIRAI COMMAND SUPPORT
-// ================================================
-
-module.exports.run = async function ({
-  api,
-  event,
-  args,
-  threadID,
-  senderID
-}) {
-  const currentEvent = event || {
-    threadID,
-    senderID,
-    messageID: null,
-    body: ""
-  };
-
-  const action = Array.isArray(args)
-    ? args.join(" ").trim()
-    : String(args || "").trim();
-
-  currentEvent.body = `voice ${action}`;
-
-  return processVoice(api, currentEvent);
-};
-
 console.log(
-  "🎙️ HRIDOY TEXT VOICE V6.0.0 LOADED | " +
+  "🎙️ HRIDOY TEXT VOICE V7.0.0 LOADED | " +
   (voiceEnabled ? "ON" : "OFF")
 );
+      
