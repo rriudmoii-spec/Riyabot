@@ -20,7 +20,7 @@
 
 Click thumbnail to watch full tutorial👆🏻
 
-<a><img src='https://i.imgur.com/LyHic3i.gif'/></a>
+<a><img src='https://i.imgur.com/OJCaA4e.jpeg'/></a>
 
 <br />
 <p align="center">
