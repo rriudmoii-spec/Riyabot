@@ -20,7 +20,7 @@
 
 Click thumbnail to watch full tutorial👆🏻
 
-<a><img src='https://i.imgur.com/OJCaA4e.jpeg'/></a>
+<a><img src='https://tenor.com/en-GB/view/cute-anime-anime-girl-pink-hearts-gif-2859182496452245481'/></a>
 
 <br />
 <p align="center">
