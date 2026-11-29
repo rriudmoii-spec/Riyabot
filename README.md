@@ -1,7 +1,7 @@
 <br />
 <p align="center">
     <a href="https://github.com/xrahat-dev2/Xrahat-BoT.git">
-        <img src="https://i.postimg.cc/Vsnh7S1c/Xrahat-Dev.jpg" alt="Logo">
+        <img src="https://i.imgur.com/OJCaA4e.jpeg" alt="Logo">
     </a>
     <p align="center">
 <a href="https://t.me/education_of_purpose" target="_blank">
