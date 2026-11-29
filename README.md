@@ -25,7 +25,7 @@ Click thumbnail to watch full tutorial👆🏻
 <br />
 <p align="center">
     <a href="https://github.com/xrahat-dev2">
-        <img src="https://i.imgur.com/9pBmbf3.gif" alt="Logo">
+        <img src="https://i.imgur.com/asvameB.jpeg" alt="Logo">
     </a>
 </p>
 
