@@ -7,7 +7,7 @@
 <a href="https://t.me/education_of_purpose" target="_blank">
   <img src="https://discordhub.net/emojis/cute-dance.gif" width="30">
 </a>
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=52&pause=1000&color=87CEEB&center=true&vCenter=true&width=700&lines=%F0%9F%94%B0+Rahat+BoT+%F0%9F%94%B0" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=52&pause=1000&color=87CEEB&center=true&vCenter=true&width=700&lines=%F0%9F%94%B0+hridoy+BoT+%F0%9F%94%B0" />
 </p>
 
 ## 📹 𝗦𝗲𝘁𝘂𝗽 𝗧𝘂𝘁𝗼𝗿𝗶𝗮𝗹
